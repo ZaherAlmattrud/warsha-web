@@ -33,7 +33,6 @@ export class Profile {
   private router = inject(Router);
   @ViewChild('shamCashPanel') shamCashPanel!: ElementRef<HTMLElement>;
 
-  // اتركهما فارغين حالياً لتظهر أيقونة افتراضية أنيقة بدل الصورة المكسورة
   logoUrl = 'favicon.svg';
   shamCashQrUrl = '';
 
@@ -156,6 +155,10 @@ export class Profile {
 
   removePortfolioItem(index: number): void {
     this.portfolioItems.splice(index, 1);
+  }
+
+  goToAccount(): void {
+    this.router.navigate(['/provider/account']);
   }
 
   logout(): void {
