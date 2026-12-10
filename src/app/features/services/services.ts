@@ -280,8 +280,8 @@ export class Services {
   }
 
   openService(service: CraftServiceItem): void {
-    this.router.navigate(['/craftsmen'], {
-      queryParams: { service: service.query },
-    });
+  this.router.navigate(['/providers'], {
+    queryParams: { service: service.query },
+  });
   }
 }
