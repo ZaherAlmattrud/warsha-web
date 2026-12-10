@@ -1,0 +1,359 @@
+<div dir="rtl" class="bg-surface text-on-surface font-body min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- الهيدر العلوي -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a routerLink="/" class="flex items-center gap-3">
+          <!-- غيّر هذا الجزء إلى <img [src]="logoUrl" ...> أو ضع SVG شعارك الحقيقي -->
+          <ng-container *ngIf="logoUrl; else defaultBrandLogo">
+            <img [src]="logoUrl" alt="شعار بخدمتك" class="w-16 h-16 rounded-xl object-contain bg-surface-container-lowest p-0.5">
+          </ng-container>
+          <ng-template #defaultBrandLogo>
+            <div class="w-14 h-14 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-xs">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 16C12 13.7909 13.7909 12 16 12H32C34.2091 12 36 13.7909 36 16V26C36 32.6274 30.6274 38 24 38C17.3726 38 12 32.6274 12 26V16Z" stroke="currentColor" stroke-width="3"/>
+                <path d="M19 23L23 27L30 20" stroke="#E8590C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </ng-template>
+
+          <div class="flex flex-col">
+            <span class="font-headline text-[18px] font-bold text-navy-deep leading-tight">بخدمتك</span>
+            <span class="font-label text-[11px] font-medium text-on-surface-variant">لوحة المعلم مقدم الخدمة</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2.5">
+          <img [src]="provider.avatar" [alt]="provider.name" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <span class="font-label text-[14px] font-semibold text-navy-deep">{{ provider.name }}</span>
+        </div>
+        <button type="button" (click)="logout()" class="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-label text-[12px] font-semibold text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>خروج</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+
+      <!-- صف الملخص العلوي: حالة التوفر + عداد الـ 50 طلب مجاني -->
+      <section aria-label="ملخص الحالة والرصيد" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        <!-- بطاقة حالة التوفر -->
+        <article class="md:col-span-5 rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h1 class="font-title text-[18px] font-bold text-navy-deep">حالة التوفر للعمل الآن</h1>
+              <p class="font-body text-[14px] text-on-surface-variant mt-1">تظهر للزبائن في البحث الفوري</p>
+            </div>
+
+            <span *ngIf="isAvailable" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span class="font-label text-[12px] font-semibold">متاح الآن</span>
+            </span>
+
+            <span *ngIf="!isAvailable" class="inline-flex items-center gap-1.5 rounded-full bg-warning-container text-on-warning-container px-3 py-1">
+              <span class="w-2 h-2 rounded-full bg-warning-accent"></span>
+              <span class="font-label text-[12px] font-semibold">مشغول</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2">
+            <button type="button" (click)="setAvailability(true)"
+              [ngClass]="isAvailable ? 'bg-success text-on-success' : 'border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low'"
+              class="flex-1 rounded-xl py-2.5 px-4 font-label text-[14px] font-semibold transition-colors duration-150">
+              متاح لاستقبال الطلبات
+            </button>
+            <button type="button" (click)="setAvailability(false)"
+              [ngClass]="!isAvailable ? 'bg-warning text-on-warning' : 'border border-outline-variant bg-surface text-on-surface-variant hover:bg-warning-container hover:text-on-warning-container'"
+              class="flex-1 rounded-xl py-2.5 px-4 font-label text-[14px] font-semibold transition-colors duration-150">
+              مشغول حالياً
+            </button>
+          </div>
+        </article>
+
+        <!-- بطاقة الرصيد المجاني -->
+        <article class="md:col-span-7 rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-3 py-1 mb-2">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">redeem</span>
+                <span class="font-label text-[12px] font-semibold">العرض الترحيبي للمقدم خدمة</span>
+              </span>
+              <h2 class="font-title text-[18px] font-bold text-navy-deep">الرصيد المجاني المتبقي من أصل {{ totalFreeQuota }} طلباً</h2>
+            </div>
+            <div class="text-left">
+              <span class="font-headline text-[28px] font-bold text-success tabular-nums">{{ remainingQuota }}</span>
+              <span class="font-body text-[14px] text-on-surface-variant"> / {{ totalFreeQuota }} متبقٍ</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden border border-outline-variant">
+              <div class="h-full bg-success-accent rounded-full transition-all duration-300" [style.width.%]="quotaPercentage"></div>
+            </div>
+            <p class="font-body text-[14px] text-on-surface-variant">
+              تم استخدام {{ usedQuota }} طلباً مجانياً. الطلبات المشمولة بالرصيد تفتح تفاصيلها مباشرة، وبعد انتهاء الـ {{ totalFreeQuota }} طلباً يتم فتح التفاصيل عبر تأكيد الدفع بشام كاش.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- الشبكة الرئيسية: الطلبات الواردة + لوحة الدفع عبر شام كاش -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- قائمة الطلبات الواردة -->
+        <section aria-label="الطلبات الواردة" class="lg:col-span-7 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-headline text-[22px] font-bold text-navy-deep">الطلبات الواردة</h2>
+            <span class="font-label text-[12px] font-semibold text-on-surface-variant tabular-nums">{{ orders.length }} طلبات نشطة</span>
+          </div>
+
+          <article *ngFor="let order of orders"
+            [ngClass]="order.status === 'LOCKED' ? 'border-warning-accent' : 'border-outline-variant'"
+            class="rounded-2xl border bg-surface-container-lowest p-5 shadow-sm flex flex-col gap-4">
+
+            <header class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[13px] font-medium text-on-surface-variant tabular-nums">{{ order.id }}</span>
+                <span class="font-title text-[16px] font-semibold text-navy-deep">{{ order.title }}</span>
+              </div>
+
+              <span *ngIf="order.status === 'FREE_UNLOCKED'" class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-3 py-1">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                <span class="font-label text-[12px] font-semibold">مجاني ضمن الرصيد — مفتوح</span>
+              </span>
+
+              <span *ngIf="order.status === 'LOCKED'" class="inline-flex items-center gap-1.5 rounded-full bg-error-container text-on-error-container px-3 py-1">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+                <span class="font-label text-[12px] font-semibold">تفاصيل الزبون مقفلة</span>
+              </span>
+
+              <span *ngIf="order.status === 'PENDING_VERIFICATION'" class="inline-flex items-center gap-1.5 rounded-full bg-warning-container text-on-warning-container px-3 py-1">
+                <span class="w-2 h-2 rounded-full bg-warning-accent"></span>
+                <span class="font-label text-[12px] font-semibold">بانتظار تأكيد الدفع</span>
+              </span>
+
+              <span *ngIf="order.status === 'PAID_UNLOCKED'" class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-3 py-1">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock_open</span>
+                <span class="font-label text-[12px] font-semibold">مؤكد ومفتوح التفاصيل</span>
+              </span>
+            </header>
+
+            <p *ngIf="order.description" class="font-body text-[14px] text-on-surface-variant">
+              {{ order.description }}
+            </p>
+
+            <!-- بيانات الزبون المفتوحة -->
+            <div *ngIf="order.status === 'FREE_UNLOCKED' || order.status === 'PAID_UNLOCKED'"
+              class="rounded-xl bg-surface border border-outline-variant p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <span class="font-label text-[12px] font-semibold text-on-surface-variant block">اسم الزبون</span>
+                <span class="font-label text-[14px] font-semibold text-navy-deep">{{ order.customerName }}</span>
+              </div>
+              <div>
+                <span class="font-label text-[12px] font-semibold text-on-surface-variant block">رقم الهاتف المباشر</span>
+                <span dir="ltr" class="font-mono text-[13px] font-medium text-primary tabular-nums inline-block">{{ order.customerPhone }}</span>
+              </div>
+              <div *ngIf="order.customerAddress" class="sm:col-span-2">
+                <span class="font-label text-[12px] font-semibold text-on-surface-variant block">العنوان الكامل</span>
+                <span class="font-body text-[14px] text-on-surface">{{ order.customerAddress }}</span>
+              </div>
+            </div>
+
+            <!-- الطلب المقفل وزر الدفع -->
+            <ng-container *ngIf="order.status === 'LOCKED'">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-surface p-3">
+                  <span class="font-label text-[12px] font-semibold text-on-surface-variant block">المنطقة العامة</span>
+                  <span class="font-label text-[14px] font-semibold text-navy-deep">{{ order.generalArea }}</span>
+                </div>
+                <div class="rounded-xl bg-surface p-3">
+                  <span class="font-label text-[12px] font-semibold text-on-surface-variant block">رسوم فتح الطلب</span>
+                  <span class="font-label text-[14px] font-semibold text-navy-deep tabular-nums">{{ order.unlockFee }}</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-warning-container text-on-warning-container p-3.5 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p class="font-body text-[14px]">
+                  اسم الزبون، رقم الهاتف، والعنوان التفصيلي مخفية بعد انتهاء الرصيد المجاني. أكّد الدفع عبر <strong>شام كاش</strong> وارفع الإشعار لفتح التفاصيل.
+                </p>
+              </div>
+
+              <button type="button" (click)="selectOrderForPayment(order)"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary px-4 py-2.5 font-label text-[14px] font-semibold hover:bg-navy-brand transition-colors duration-150">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                <span>تأكيد الدفع عبر شام كاش</span>
+              </button>
+            </ng-container>
+          </article>
+        </section>
+
+        <!-- لوحة الدفع عبر شام كاش -->
+        <aside #shamCashPanel class="lg:col-span-5 rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5 sticky top-28">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-[22px] font-bold text-navy-deep">الدفع عبر شام كاش</h2>
+              <p class="font-body text-[14px] text-on-surface-variant mt-0.5">
+                لفتح تفاصيل الطلب {{ selectedOrder?.id || '#ORD-1043' }}
+              </p>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 tabular-nums">
+              <span class="font-label text-[12px] font-semibold">{{ selectedOrder?.unlockFee || '15,000 ل.س' }}</span>
+            </span>
+          </div>
+
+          <div class="rounded-2xl border border-outline-variant bg-surface p-5 flex flex-col items-center text-center gap-3">
+            <ng-container *ngIf="shamCashQrUrl; else defaultQrCode">
+              <img [src]="shamCashQrUrl" alt="باركود حساب شام كاش لمنصة بخدمتك" class="w-44 h-44 rounded-xl object-contain bg-surface-container-lowest border border-outline-variant p-2">
+            </ng-container>
+            <ng-template #defaultQrCode>
+              <div class="w-40 h-40 rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full text-navy-deep" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="رمز QR حساب شام كاش">
+                  <!-- زاوية علوية يسار -->
+                  <path d="M8 8H44V44H8V8ZM14 14V38H38V14H14ZM20 20H32V32H20V20Z"/>
+                  <!-- زاوية علوية يمين -->
+                  <path d="M76 8H112V44H76V8ZM82 14V38H106V14H82ZM88 20H100V32H88V20Z"/>
+                  <!-- زاوية سفلية يسار -->
+                  <path d="M8 76H44V112H8V76ZM14 82V106H38V82H14ZM20 88H32V100H20V88Z"/>
+                  <!-- تفاصيل مصفوفة QR -->
+                  <rect x="52" y="10" width="8" height="8"/>
+                  <rect x="64" y="18" width="8" height="8"/>
+                  <rect x="52" y="28" width="8" height="14"/>
+                  <rect x="10" y="52" width="14" height="8"/>
+                  <rect x="30" y="52" width="8" height="14"/>
+                  <rect x="44" y="52" width="16" height="8"/>
+                  <rect x="66" y="52" width="12" height="8"/>
+                  <rect x="84" y="52" width="10" height="14"/>
+                  <rect x="100" y="52" width="12" height="8"/>
+                  <rect x="52" y="66" width="8" height="12"/>
+                  <rect x="66" y="66" width="14" height="8"/>
+                  <rect x="86" y="72" width="8" height="12"/>
+                  <rect x="100" y="68" width="12" height="12"/>
+                  <rect x="52" y="84" width="14" height="8"/>
+                  <rect x="72" y="84" width="8" height="16"/>
+                  <rect x="86" y="90" width="12" height="8"/>
+                  <rect x="102" y="88" width="10" height="10"/>
+                  <rect x="52" y="98" width="8" height="14"/>
+                  <rect x="86" y="104" width="26" height="8"/>
+                </svg>
+              </div>
+            </ng-template>
+            <div>
+              <span class="font-label text-[12px] font-semibold text-on-surface-variant block">بيانات حساب شام كاش</span>
+              <span class="font-mono text-[13px] font-medium text-navy-deep tabular-nums select-all">SC-9842-7710-BIKH</span>
+              <span class="font-label text-[12px] font-semibold text-on-surface-variant block mt-0.5">منصة بخدمتك</span>
+            </div>
+          </div>
+
+          <div *ngIf="receiptUploadedSuccess" class="rounded-xl border border-warning-accent bg-warning-container text-on-warning-container p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+            <span class="font-body text-[14px]">تم رفع إشعار الدفع بنجاح — حالة الطلب الآن: <strong>بانتظار تأكيد الدفع</strong> من الإدارة.</span>
+          </div>
+
+          <form (ngSubmit)="submitShamCashReceipt()" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-[14px] font-semibold text-navy-deep">رقم العملية / المرجع (اختياري)</span>
+              <input type="text" [(ngModel)]="paymentReference" name="paymentReference" placeholder="مثال: TXN-88412"
+                class="w-full rounded-xl border border-outline-variant bg-surface px-4 py-2.5 font-mono text-[13px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-0">
+            </label>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-[14px] font-semibold text-navy-deep">رفع إشعار الدفع</span>
+              <label class="rounded-xl border border-dashed border-brand-blue bg-primary-container p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface transition-colors duration-150">
+                <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">upload_file</span>
+                <span class="font-label text-[14px] font-semibold text-navy-deep">
+                  {{ receiptFileName || 'اختر صورة إشعار الدفع من جهازك' }}
+                </span>
+                <span class="font-label text-[12px] font-semibold text-on-surface-variant">PNG أو JPG بحد أقصى 5 ميغابايت</span>
+                <input type="file" accept="image/*" (change)="onReceiptFileSelected($event)" class="sr-only">
+              </label>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary px-5 py-3 transition-colors duration-150 hover:bg-navy-brand">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload</span>
+              <span class="font-label text-[14px] font-semibold">رفع إشعار الدفع</span>
+            </button>
+          </form>
+        </aside>
+      </div>
+
+      <!-- قسم معرض أعمالي السابقة -->
+      <section aria-label="معرض أعمالي وإرفاق الصور" class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-[22px] font-bold text-navy-deep">معرض أعمالي السابقة</h2>
+            <p class="font-body text-[14px] text-on-surface-variant mt-0.5">أرفق صوراً حقيقية لأعمالك المنفذة لتظهر في ملفك الشخصي وتزيد ثقة الزبائن</p>
+          </div>
+          <span class="font-label text-[12px] font-semibold text-on-surface-variant tabular-nums">{{ portfolioItems.length }} من 8 صور مرفقة</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <figure *ngFor="let item of portfolioItems; let i = index" class="rounded-xl border border-outline-variant bg-surface overflow-hidden flex flex-col justify-between">
+            <div class="relative">
+              <img [src]="item.imageUrl" [alt]="item.title" class="w-full h-40 object-cover">
+              <button type="button" (click)="removePortfolioItem(i)" aria-label="حذف الصورة"
+                class="absolute top-2 left-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-error inline-flex items-center justify-center hover:bg-error hover:text-on-error transition-colors duration-150">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+            <figcaption class="p-3">
+              <span class="font-label text-[12px] font-semibold text-navy-deep block">{{ item.title }}</span>
+            </figcaption>
+          </figure>
+
+          <form *ngIf="portfolioItems.length < 8" (ngSubmit)="addPortfolioItem()" class="sm:col-span-2 rounded-xl border border-outline-variant bg-surface p-4 flex flex-col justify-between gap-3">
+            <label class="rounded-xl border border-dashed border-brand-blue bg-primary-container p-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer hover:bg-surface-container-lowest transition-colors duration-150">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-primary border border-outline-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span>
+              </span>
+              <span class="font-label text-[14px] font-semibold text-navy-deep">
+                {{ newWorkFileName || 'اختر صورة لعمل جديد' }}
+              </span>
+              <span class="font-label text-[12px] font-semibold text-on-surface-variant">JPG أو PNG بحد أقصى 5 ميغابايت</span>
+              <input type="file" accept="image/*" (change)="onWorkFileSelected($event)" class="sr-only">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-[12px] font-semibold text-navy-deep">عنوان / وصف العمل المرافق للصورة</span>
+              <input type="text" [(ngModel)]="newWorkTitle" name="newWorkTitle" placeholder="مثال: تركيب لوحة قواطع 3 فاز في المزة"
+                class="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-0">
+            </label>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary px-4 py-2.5 font-label text-[14px] font-semibold hover:bg-navy-brand transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+              <span>إضافة الصورة إلى المعرض</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- شريط التنقل السريع للموبايل -->
+  <nav aria-label="التنقل السريع للموبايل" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant h-16 grid grid-cols-4">
+    <a routerLink="/" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      <span class="font-label text-[12px] font-semibold">الرئيسية</span>
+    </a>
+    <a routerLink="/providers" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handyman</span>
+      <span class="font-label text-[12px] font-semibold">مقدمو الخدمات</span>
+    </a>
+    <a routerLink="/provider/profile" routerLinkActive="text-primary" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+      <span class="font-label text-[12px] font-semibold">لوحتي</span>
+    </a>
+    <a routerLink="/provider/login" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      <span class="font-label text-[12px] font-semibold">حسابي</span>
+    </a>
+  </nav>
+
+</div>
