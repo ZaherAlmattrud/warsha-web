@@ -3,6 +3,8 @@ import { PublicLayout } from './layouts/public-layout/public-layout';
 import { Home } from './features/home/home';
 import { Services } from './features/services/services';
 import { Providers } from './features/providers/providers';
+import { Login } from './features/provider-portal/login/login';
+import { Register } from './features/provider-portal/register/register';
 
 export const routes: Routes = [
   {
@@ -14,5 +16,8 @@ export const routes: Routes = [
       { path: 'services', component: Services },
       { path: 'providers', component: Providers },
     ],
-  },
+    
+  }, { path: 'provider/login', component: Login },
+  { path: 'provider/register', component: Register },
+ 
 ];

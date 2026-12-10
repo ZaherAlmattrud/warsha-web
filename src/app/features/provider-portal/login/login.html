@@ -1,0 +1,93 @@
+ <main class="min-h-screen bg-surface flex items-center justify-center px-4 py-10">
+  <div class="w-full max-w-md rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 shadow-md flex flex-col gap-6">
+
+    <!-- Brand & Header -->
+    <div class="flex flex-col items-center text-center gap-2">
+      <a routerLink="/" class="inline-flex items-center gap-2.5">
+        <img src="favicon.svg" alt="شعار منصة بخدمتك" class="w-14 h-14 rounded-xl object-contain">
+        <span class="font-display text-[22px] font-extrabold text-navy-deep tracking-tight">بخدمتك</span>
+      </a>
+      <h1 class="font-headline text-[24px] font-bold text-navy-deep mt-2">تسجيل دخول مقدم خدمة</h1>
+      <p class="font-body text-[14px] text-on-surface-variant">
+        أدخل بيانات حسابك للوصول إلى إدارة طلباتك وخدماتك
+      </p>
+    </div>
+
+    <!-- Alerts -->
+    @if (errorMessage(); as err) {
+      <div class="rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-[13px] font-medium" role="alert">
+        {{ err }}
+      </div>
+    }
+
+    @if (successMessage(); as msg) {
+      <div class="rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 px-4 py-3 text-[13px] font-medium" role="status">
+        {{ msg }}
+      </div>
+    }
+
+    <!-- Login Form -->
+    <form (submit)="onSubmit($event)" class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <label for="login-identifier" class="font-label text-[13px] font-semibold text-navy-deep">
+          رقم الهاتف أو البريد الإلكتروني
+        </label>
+        <input
+          id="login-identifier"
+          type="text"
+          name="identifier"
+          [ngModel]="identifier()"
+          (ngModelChange)="identifier.set($event)"
+          placeholder="09xxxxxxxx أو example@domain.com"
+          class="w-full rounded-xl border border-outline-variant bg-surface px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-0 focus:outline-none">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="login-password" class="font-label text-[13px] font-semibold text-navy-deep">
+          كلمة المرور
+        </label>
+        <input
+          id="login-password"
+          type="password"
+          name="password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          placeholder="••••••••"
+          class="w-full rounded-xl border border-outline-variant bg-surface px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-0 focus:outline-none">
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            name="rememberMe"
+            [ngModel]="rememberMe()"
+            (ngModelChange)="rememberMe.set($event)"
+            class="rounded border-outline-variant text-primary focus:ring-0">
+          <span class="font-label text-[13px] text-on-surface-variant">تذكرني على هذا الجهاز</span>
+        </label>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="isSubmitting()"
+        class="mt-1 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary px-5 py-3 font-label text-[14px] font-semibold hover:bg-navy-brand disabled:opacity-60 transition-colors duration-150">
+        <span>{{ isSubmitting() ? 'جارٍ التحقق...' : 'دخول' }}</span>
+      </button>
+    </form>
+
+    <!-- Footer Links inside Card -->
+    <div class="pt-4 border-t border-outline-variant flex flex-col items-center gap-2 text-[13px]">
+      <p class="text-on-surface-variant">
+        ليس لديك حساب مقدم خدمة؟
+        <a routerLink="/provider/register" class="font-semibold text-primary hover:underline">
+          سجّل الآن واحصل على 50 طلب مجاني
+        </a>
+      </p>
+      <a routerLink="/" class="text-on-surface-variant hover:text-navy-deep transition-colors">
+        العودة إلى الصفحة الرئيسية
+      </a>
+    </div>
+
+  </div>
+</main>
