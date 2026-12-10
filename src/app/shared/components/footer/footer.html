@@ -1,0 +1,23 @@
+<footer class="hidden md:block bg-surface-container-lowest border-t border-outline-variant py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <p class="font-body text-[14px] text-on-surface-variant text-center">© 2026 بخدمتك</p>
+  </div>
+</footer>
+
+<nav aria-label="التنقل السريع للموبايل" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant h-16 grid grid-cols-3">
+  <a routerLink="/" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }"
+     class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+    <span class="font-label text-[12px] font-semibold">الرئيسية</span>
+  </a>
+  <a routerLink="/craftsmen" routerLinkActive="text-primary"
+     class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+    <span class="font-label text-[12px] font-semibold">مقدمو الخدمات</span>
+  </a>
+  <a routerLink="/auth" routerLinkActive="text-primary"
+     class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+    <span class="font-label text-[12px] font-semibold">دخول مقدم خدمة</span>
+  </a>
+</nav>

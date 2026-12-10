@@ -1,0 +1,35 @@
+<header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+
+    <div class="flex items-center gap-8">
+      <a routerLink="/" class="flex items-center gap-3 shrink-0">
+       <img src="favicon.svg" alt="شعار منصة بخدمتك" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-contain shrink-0">
+        <span class="font-display text-[22px] font-extrabold text-navy-deep tracking-tight">بخدمتك</span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6">
+        <a routerLink="/" routerLinkActive="text-primary border-b-2 border-primary pb-1"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="font-label text-[14px] font-semibold text-on-surface hover:text-primary transition-colors duration-150">
+          الرئيسية
+        </a>
+        <a routerLink="/services" routerLinkActive="text-primary border-b-2 border-primary pb-1"
+           class="font-label text-[14px] font-semibold text-on-surface hover:text-primary transition-colors duration-150">
+          تصفح الخدمات
+        </a>
+        <a routerLink="/craftsmen" routerLinkActive="text-primary border-b-2 border-primary pb-1"
+           class="font-label text-[14px] font-semibold text-on-surface hover:text-primary transition-colors duration-150">
+          مقدمو الخدمات
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a routerLink="/auth"
+         class="inline-flex items-center gap-2 rounded-xl bg-primary text-on-primary px-4 py-2.5 transition-colors duration-150 hover:bg-navy-brand">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="font-label text-[14px] font-semibold">دخول / انضمام مقدم خدمة</span>
+      </a>
+    </div>
+  </div>
+</header>

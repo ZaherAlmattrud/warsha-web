@@ -1,0 +1,199 @@
+<section class="bg-gradient-to-b from-primary-container/35 via-surface-container-lowest to-surface pt-8 sm:pt-10 pb-4 sm:pb-5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-2.5">
+
+      <form (submit)="onSearchSubmit($event)" class="w-full max-w-4xl flex flex-col gap-2">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-2xl border border-outline-variant bg-surface-container-lowest shadow-md focus-within:border-brand-blue transition-colors duration-150">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined text-[22px] text-primary absolute right-4 pointer-events-none" aria-hidden="true">search</span>
+            <label for="quick-search" class="sr-only">ابحث عن خدمة أو اسم مقدم خدمة</label>
+            <input
+              id="quick-search"
+              type="search"
+              [ngModel]="searchQuery()"
+              (ngModelChange)="searchQuery.set($event)"
+              name="quickSearch"
+              placeholder="ابحث عن خدمة (تعليم، تصوير، تصميم إعلانات، توصيل، كهرباء...)"
+              class="w-full rounded-xl border-0 bg-transparent pr-12 pl-4 py-3 text-[16px] text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none">
+          </div>
+
+          <div class="flex items-center gap-2 px-2 sm:border-r sm:border-outline-variant">
+            <button
+              type="button"
+              (click)="setLocationMode('gps')"
+              [class]="locationMode() === 'gps'
+                ? 'inline-flex items-center gap-1.5 rounded-full bg-primary-container text-primary px-3.5 py-2 font-label text-[12px] font-semibold transition-colors duration-150 shrink-0'
+                : 'inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:border-brand-blue px-3.5 py-2 font-label text-[12px] font-semibold transition-colors duration-150 shrink-0'">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+              <span>موقعي الحالي</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="setLocationMode('manual')"
+              [class]="locationMode() === 'manual'
+                ? 'inline-flex items-center gap-1.5 rounded-full bg-primary-container text-primary px-3.5 py-2 font-label text-[12px] font-semibold transition-colors duration-150 shrink-0'
+                : 'inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:border-brand-blue px-3.5 py-2 font-label text-[12px] font-semibold transition-colors duration-150 shrink-0'">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">edit_location_alt</span>
+              <span>تحديد يدوي</span>
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary px-7 py-3 font-label text-[14px] font-semibold transition-colors duration-150 hover:bg-navy-brand shrink-0">
+            <span>ابحث</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-2.5 py-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-success-accent"></span>
+            <span class="font-label text-[12px] font-semibold">{{ selectedRegion() }}</span>
+          </div>
+        </div>
+
+        @if (locationMode() === 'manual') {
+          <div class="relative w-full max-w-sm mx-auto">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute right-3 top-2 pointer-events-none" aria-hidden="true">search</span>
+            <input
+              type="search"
+              [ngModel]="manualFilterText()"
+              (ngModelChange)="manualFilterText.set($event); showManualDropdown.set(true)"
+              (focus)="showManualDropdown.set(true)"
+              placeholder="ابحث واختر المنطقة..."
+              class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest pr-9 pl-3 py-1.5 text-[14px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-0 focus:outline-none">
+            @if (showManualDropdown()) {
+              <ul class="mt-1 rounded-xl border border-outline-variant bg-surface-container-lowest p-1.5 shadow-xl max-h-44 overflow-y-auto divide-y divide-outline-variant text-right">
+                @for (region of filteredRegions(); track region) {
+                  <li>
+                    <button
+                      type="button"
+                      (click)="selectRegion(region)"
+                      class="w-full text-right px-2.5 py-1.5 text-[14px] text-navy-deep hover:bg-primary-container rounded transition-colors">
+                      {{ region }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="pt-4 pb-2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-xs flex items-start gap-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl hover:border-brand-blue">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary-container text-primary shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search_check</span>
+        </span>
+        <div>
+          <span class="font-mono text-[13px] text-primary block mb-0.5">01</span>
+          <h2 class="font-title text-[16px] font-semibold text-navy-deep">اختر الخدمة والمنطقة</h2>
+          <p class="font-body text-[14px] text-on-surface-variant mt-1">تصفّح مقدمي الخدمات المتاحين الآن في حيّك أو محافظتك دون تسجيل حساب.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-xs flex items-start gap-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl hover:border-brand-blue">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary-container text-primary shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">send</span>
+        </span>
+        <div>
+          <span class="font-mono text-[13px] text-primary block mb-0.5">02</span>
+          <h2 class="font-title text-[16px] font-semibold text-navy-deep">أرسل طلبك مباشرة</h2>
+          <p class="font-body text-[14px] text-on-surface-variant mt-1">أدخل رقم هاتفك ووصف العطل أو العمل المطلوب بخطوة واحدة سريعة.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 shadow-xs flex items-start gap-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl hover:border-brand-blue">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-success-container text-on-success-container shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">phone_in_talk</span>
+        </span>
+        <div>
+          <span class="font-mono text-[13px] text-success block mb-0.5">03</span>
+          <h2 class="font-title text-[16px] font-semibold text-navy-deep">تواصل مباشر بدون وسيط</h2>
+          <p class="font-body text-[14px] text-on-surface-variant mt-1">يتواصل معك مقدم الخدمة مباشرة للاتفاق على الموعد والتفاصيل دون عمولة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pt-6 pb-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <div class="lg:col-span-8 rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <div class="inline-flex items-center gap-2 self-start rounded-full bg-primary-container text-primary px-3.5 py-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-[12px] font-semibold">منصة بخدمتك للخدمات السريعة</span>
+          </div>
+
+          <h2 class="font-headline text-[22px] sm:text-[28px] font-bold text-navy-deep leading-snug">
+            نصلك بمقدّم الخدمة المناسب في حيّك فوراً
+          </h2>
+
+          <div class="min-h-[3.5rem] sm:min-h-[3rem] flex items-center rounded-xl bg-surface border border-outline-variant px-4 py-3">
+            <span class="material-symbols-outlined text-[20px] text-primary ml-2.5 shrink-0" aria-hidden="true">terminal</span>
+            <p class="font-title text-[16px] sm:text-[18px] font-bold text-navy-deep leading-relaxed">
+              <span>{{ typedText() }}</span><span class="inline-block w-0.5 h-5 bg-primary mr-1 align-middle animate-pulse" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <p class="font-body text-[14px] text-on-surface-variant leading-relaxed">
+            سواء كنت تبحث عن صيانة منزلية عاجلة، أو معلم دروس خصوصية، أو مصور ومصمم لمشروعك، أو خدمة توصيل سريعة — يتيح لك «بخدمتك» استعراض المتاحين الآن والتواصل معهم مباشرة دون تسجيل حساب أو عمولات.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 pt-2 border-t border-outline-variant">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-[12px] font-semibold text-on-surface-variant">أمثلة من الخدمات المتوفرة:</span>
+            <a routerLink="/services" class="inline-flex items-center gap-1 font-label text-[14px] font-semibold text-primary hover:text-navy-deep transition-colors duration-150">
+              <span>تصفّح كل الخدمات</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            @for (chip of quickServices; track chip.label) {
+              <button
+                type="button"
+                (click)="goToService(chip.query)"
+                class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface hover:border-brand-blue hover:bg-primary-container/50 px-3.5 py-1.5 font-label text-[12px] font-semibold text-navy-deep transition-colors duration-150">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">{{ chip.icon }}</span>
+                <span>{{ chip.label }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <a routerLink="/register" class="lg:col-span-4 h-full rounded-2xl bg-gradient-to-br from-navy-deep to-primary text-on-primary p-6 sm:p-7 shadow-md flex flex-col justify-between gap-6 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-surface-container-lowest/15 text-on-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">engineering</span>
+          </span>
+          <span class="inline-flex items-center rounded-full bg-success-container text-on-success-container px-3 py-1">
+            <span class="font-label text-[12px] font-semibold">50 طلب مجاني</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-headline text-[22px] font-bold text-on-primary">هل أنت مقدم خدمة؟</h3>
+          <p class="font-body text-[14px] text-outline-variant leading-relaxed">
+            انضم إلى منصة بخدمتك، استقبل طلبات الزبائن في منطقتك مباشرة، واحصل على أول 50 طلباً مجاناً بالكامل.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 self-start rounded-xl bg-surface-container-lowest text-navy-deep px-4 py-2.5 font-label text-[14px] font-semibold">
+          <span>سجّل الآن كمقدم خدمة</span>
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_back</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

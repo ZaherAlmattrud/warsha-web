@@ -1,3 +1,68 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@theme {
+  --color-brand-blue: #344670;
+  --color-primary: #1C2F58;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EEF0FF;
+  --color-on-primary-container: #12264F;
+  --color-navy-deep: #12264F;
+  --color-navy-brand: #031942;
+
+  --color-secondary: #A63B00;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFEDE7;
+  --color-on-secondary-container: #591C00;
+
+  --color-surface: #FAFBFD;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2F4F8;
+  --color-surface-container: #E5E8F0;
+  --color-on-surface: #12264F;
+  --color-on-surface-variant: #344670;
+  --color-outline: #4C5D8A;
+  --color-outline-variant: #E1E2EC;
+
+  --color-success: #12264F;
+  --color-on-success: #FFFFFF;
+  --color-success-accent: #E8590C;
+  --color-success-container: #FFEDE7;
+  --color-on-success-container: #A63B00;
+
+  --color-warning: #A63B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-accent: #E8590C;
+  --color-warning-container: #FFEDE7;
+  --color-on-warning-container: #591C00;
+
+  --color-error: #591C00;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDE7;
+  --color-on-error-container: #591C00;
+
+  --font-display: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-headline: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-title: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+  --font-label: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    background-color: #FAFBFD;
+    color: #12264F;
+  }
+
+  h1, h2, h3, .font-display, .font-headline, .font-title {
+    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+  vertical-align: middle;
+}

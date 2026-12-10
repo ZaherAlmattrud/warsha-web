@@ -9,7 +9,7 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App implements OnDestroy {
   // ضع مسار صورة الإعلان داخل مجلد public أو assets (مثلاً: /images/ad-bakhdmatak.png)
-  readonly adImageUrl = '/images/ad-bakhdmatak.png';
+  readonly adImageUrl = '/images/favicon.svg';
 
   readonly showAd = signal<boolean>(true);
   readonly remainingSeconds = signal<number>(6);
