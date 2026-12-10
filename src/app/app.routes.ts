@@ -9,6 +9,11 @@ import { Profile } from './features/provider-portal/profile/profile';
 
 export const routes: Routes = [
   {
+  path: 'admin/login',
+  loadComponent: () =>
+    import('./features/admin-portal/login/login').then((m) => m.AdminLogin),
+},
+  {
     path: '',
     component: PublicLayout,
     children: [
@@ -26,6 +31,7 @@ export const routes: Routes = [
   path: 'provider/account',
   loadComponent: () =>
     import('./features/provider-portal/account-info/account-info').then((m) => m.AccountInfo),
-}
+},
+
  
 ];

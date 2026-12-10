@@ -1,0 +1,88 @@
+<div dir="rtl" class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <main class="flex-1 py-10 px-4 sm:px-6 flex flex-col items-center justify-center gap-5">
+    <section class="w-full max-w-md rounded-xl border border-outline-variant bg-surface-container-lowest p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+      <div class="flex flex-col items-center text-center gap-3 pb-4 border-b border-outline-variant">
+        <a routerLink="/" class="inline-flex items-center justify-center">
+          <ng-container *ngIf="logoUrl; else defaultBrandLogo">
+            <img [src]="logoUrl" alt="شعار بخدمتك" class="w-24 h-24 rounded-2xl object-contain bg-surface-container-lowest shadow-sm p-1.5">
+          </ng-container>
+          <ng-template #defaultBrandLogo>
+            <div class="w-20 h-20 rounded-2xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+              <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 16C12 13.7909 13.7909 12 16 12H32C34.2091 12 36 13.7909 36 16V26C36 32.6274 30.6274 38 24 38C17.3726 38 12 32.6274 12 26V16Z" stroke="currentColor" stroke-width="3" />
+                <path d="M19 23L23 27L30 20" stroke="#E8590C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </ng-template>
+        </a>
+
+        <div>
+          <h1 class="font-headline text-[22px] font-bold leading-[32px] text-navy-deep">بوابة الإدارة — بخدمتك</h1>
+          <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-0.5">
+            دخول مخصص للمشرفين لإدارة الخدمات والمناطق والمدفوعات
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-md bg-warning-container text-on-warning-container p-3.5 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">shield_lock</span>
+        <span class="font-label text-[12px] font-semibold leading-[16px]">
+          بوابة محمية ومخصصة لإدارة المنصة فقط — لا يتوفر تسجيل حسابات عامة للأدمن.
+        </span>
+      </div>
+
+      <form (ngSubmit)="onSubmit($event)" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">رقم الهاتف</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3.5 pointer-events-none" aria-hidden="true">phone_iphone</span>
+            <input
+              type="tel"
+              inputmode="numeric"
+              placeholder="09XX XXX XXX"
+              required
+              autocomplete="tel"
+              [ngModel]="phone()"
+              (ngModelChange)="phone.set($event)"
+              name="phone"
+              class="w-full rounded-lg border border-outline-variant bg-surface pr-11 pl-4 py-2.5 text-right font-mono text-[13px] font-medium leading-[20px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">كلمة المرور</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3.5 pointer-events-none" aria-hidden="true">lock</span>
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+              [ngModel]="password()"
+              (ngModelChange)="password.set($event)"
+              name="password"
+              class="w-full rounded-lg border border-outline-variant bg-surface pr-11 pl-11 py-2.5 text-[14px] leading-[22px] text-on-surface placeholder:text-outline focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              aria-label="إظهار أو إخفاء كلمة المرور"
+              class="absolute left-3 text-on-surface-variant hover:text-navy-deep inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">
+                {{ showPassword() ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
+          </div>
+        </label>
+
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-on-primary px-5 py-3 transition-colors duration-150 hover:bg-navy-brand mt-1">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
+          <span class="font-label text-[14px] font-semibold leading-[20px]">دخول لوحة الإدارة</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+</div>
