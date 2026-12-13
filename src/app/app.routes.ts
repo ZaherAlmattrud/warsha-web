@@ -29,6 +29,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin-portal/services/services').then((m) => m.AdminServices),
       },
+      {
+        path: 'regions',
+        loadComponent: () =>
+          import('./features/admin-portal/regions/regions').then((m) => m.AdminRegions),
+      },
     ],
   },
   {
