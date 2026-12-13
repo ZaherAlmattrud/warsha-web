@@ -24,6 +24,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin-portal/home/home').then((m) => m.AdminHome),
       },
+      {
+        path: 'services',
+        loadComponent: () =>
+          import('./features/admin-portal/services/services').then((m) => m.AdminServices),
+      },
     ],
   },
   {
@@ -44,4 +49,5 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/provider-portal/account-info/account-info').then((m) => m.AccountInfo),
   },
+
 ];

@@ -1,0 +1,191 @@
+<!-- Header & Primary CTA -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <h1 class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep">إدارة الخدمات</h1>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-1">
+      تظهر الخدمات المفعّلة تلقائياً في الشاشة الرئيسية حسب ترتيب العرض
+    </p>
+  </div>
+  <button
+    type="button"
+    (click)="openCreateModal()"
+    class="inline-flex items-center justify-center gap-2 rounded bg-[#E8590C] text-white px-5 py-2.5 transition-colors duration-150 hover:bg-[#C2410C] self-start sm:self-auto shadow-sm">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+    <span class="font-label text-[14px] font-semibold leading-[20px]">إضافة خدمة جديدة</span>
+  </button>
+</div>
+
+<!-- Create / Edit Service Popup Modal -->
+<div
+  *ngIf="isFormModalOpen()"
+  (click)="closeFormModal()"
+  class="fixed inset-0 z-50 bg-navy-deep/50 flex items-center justify-center p-4">
+  <div
+    (click)="$event.stopPropagation()"
+    class="w-full max-w-lg rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-xl flex flex-col gap-5">
+    <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">construction</span>
+        </span>
+        <div>
+          <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">
+            {{ editingServiceId() !== null ? 'تعديل الخدمة' : 'إضافة خدمة جديدة' }}
+          </h2>
+          <p class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">
+            تظهر الخدمة المفعّلة في الشاشة الرئيسية للزبائن
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        (click)="closeFormModal()"
+        aria-label="إغلاق النافذة"
+        class="w-8 h-8 inline-flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+
+    <form (submit)="saveService($event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <label class="sm:col-span-2 flex flex-col gap-1.5">
+        <span class="font-label text-[12px] font-semibold leading-[16px] text-navy-deep">اسم الخدمة</span>
+        <input
+          type="text"
+          name="serviceName"
+          [ngModel]="formName()"
+          (ngModelChange)="formName.set($event)"
+          placeholder="مثال: دهان وديكور"
+          required
+          class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 text-[14px] leading-[22px] text-on-surface focus:border-brand-blue focus:ring-0">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-[12px] font-semibold leading-[16px] text-navy-deep">ترتيب العرض</span>
+        <input
+          type="number"
+          name="serviceOrder"
+          [ngModel]="formOrder()"
+          (ngModelChange)="formOrder.set($event)"
+          min="1"
+          required
+          class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-mono text-[13px] font-medium leading-[20px] text-on-surface focus:border-brand-blue focus:ring-0">
+      </label>
+
+      <label class="flex items-center justify-between gap-2 rounded border border-outline-variant bg-surface px-3.5 py-2.5 cursor-pointer self-end">
+        <span class="font-label text-[12px] font-semibold leading-[16px] text-navy-deep">تفعيل الخدمة</span>
+        <input
+          type="checkbox"
+          name="serviceActive"
+          [ngModel]="formActive()"
+          (ngModelChange)="formActive.set($event)"
+          class="w-5 h-5 rounded border-outline-variant text-success-accent focus:ring-success-accent">
+      </label>
+
+      <div class="sm:col-span-2 flex items-center justify-start gap-3 pt-3 border-t border-outline-variant">
+        <button
+          type="submit"
+          class="rounded bg-primary text-on-primary px-5 py-2 font-label text-[14px] font-semibold leading-[20px] hover:bg-navy-brand transition-colors duration-150">
+          حفظ الخدمة
+        </button>
+        <button
+          type="button"
+          (click)="closeFormModal()"
+          class="rounded border border-outline-variant px-4 py-2 font-label text-[14px] font-semibold leading-[20px] text-on-surface hover:bg-surface-container-low">
+          إلغاء
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Services Table -->
+<div class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-lowest shadow-sm">
+  <table class="w-full text-right border-collapse min-w-[640px]">
+    <thead class="bg-surface-container-low border-b border-outline-variant">
+      <tr>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">الترتيب</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">اسم الخدمة</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">عدد مقدمي الخدمات</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">حالة التفعيل</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-outline-variant">
+      <tr *ngFor="let service of sortedServices()" class="hover:bg-surface">
+        <td class="px-5 py-4 font-mono text-[13px] font-medium leading-[20px] text-on-surface-variant tabular-nums">
+          {{ service.order }}
+        </td>
+        <td class="px-5 py-4 font-body text-[14px] leading-[22px] text-navy-deep font-semibold">
+          {{ service.name }}
+        </td>
+        <td class="px-5 py-4 font-body text-[14px] leading-[22px] text-on-surface-variant tabular-nums">
+          {{ service.providersCount }} مقدم خدمة
+        </td>
+        <td class="px-5 py-4">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-[12px] font-semibold leading-[16px]"
+            [ngClass]="service.active
+              ? 'bg-success-container text-on-success-container'
+              : 'bg-warning-container text-on-warning-container'">
+            {{ service.active ? 'مفعّل' : 'موقوف مؤقتاً' }}
+          </span>
+        </td>
+        <td class="px-5 py-4">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              (click)="openEditModal(service)"
+              class="rounded border border-outline-variant px-3 py-1.5 font-label text-[12px] font-semibold leading-[16px] text-on-surface hover:bg-surface-container-low">
+              تعديل
+            </button>
+            <button
+              type="button"
+              (click)="openDeleteModal(service)"
+              class="rounded border border-error-container bg-error-container px-3 py-1.5 font-label text-[12px] font-semibold leading-[16px] text-on-error-container hover:bg-error hover:text-on-error transition-colors duration-150">
+              حذف
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="sortedServices().length === 0">
+        <td colspan="5" class="px-5 py-8 text-center font-body text-[14px] text-on-surface-variant">
+          لا توجد خدمات مضافة حالياً.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Delete Confirmation Dialog -->
+<div
+  *ngIf="serviceToDelete()"
+  (click)="closeDeleteModal()"
+  class="fixed inset-0 z-50 bg-navy-deep/50 flex items-center justify-center p-4">
+  <div
+    (click)="$event.stopPropagation()"
+    class="w-full max-w-md rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-lg flex flex-col gap-4">
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-full bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">warning</span>
+      </span>
+      <h3 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">تأكيد حذف الخدمة</h3>
+    </div>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant">
+      هل أنت متأكد من حذف خدمة "{{ serviceToDelete()?.name }}"؟ سيختفي تصنيفها من القائمة العامة.
+    </p>
+    <div class="flex items-center justify-start gap-3 pt-2">
+      <button
+        type="button"
+        (click)="confirmDelete()"
+        class="rounded bg-error text-on-error px-4 py-2 font-label text-[14px] font-semibold leading-[20px] hover:bg-on-error-container">
+        تأكيد الحذف
+      </button>
+      <button
+        type="button"
+        (click)="closeDeleteModal()"
+        class="rounded border border-outline-variant px-4 py-2 font-label text-[14px] font-semibold leading-[20px] text-on-surface hover:bg-surface-container-low">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
