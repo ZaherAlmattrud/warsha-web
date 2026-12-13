@@ -9,10 +9,23 @@ import { Profile } from './features/provider-portal/profile/profile';
 
 export const routes: Routes = [
   {
-  path: 'admin/login',
-  loadComponent: () =>
-    import('./features/admin-portal/login/login').then((m) => m.AdminLogin),
-},
+    path: 'admin/login',
+    loadComponent: () =>
+      import('./features/admin-portal/login/login').then((m) => m.AdminLogin),
+  },
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
+    children: [
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+      {
+        path: 'home',
+        loadComponent: () =>
+          import('./features/admin-portal/home/home').then((m) => m.AdminHome),
+      },
+    ],
+  },
   {
     path: '',
     component: PublicLayout,
@@ -22,16 +35,13 @@ export const routes: Routes = [
       { path: 'services', component: Services },
       { path: 'providers', component: Providers },
     ],
-    
-  }, 
+  },
   { path: 'provider/login', component: Login },
   { path: 'provider/register', component: Register },
   { path: 'provider/profile', component: Profile },
   {
-  path: 'provider/account',
-  loadComponent: () =>
-    import('./features/provider-portal/account-info/account-info').then((m) => m.AccountInfo),
-},
-
- 
+    path: 'provider/account',
+    loadComponent: () =>
+      import('./features/provider-portal/account-info/account-info').then((m) => m.AccountInfo),
+  },
 ];

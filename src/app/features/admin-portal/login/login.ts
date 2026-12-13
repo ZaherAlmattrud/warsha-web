@@ -24,6 +24,6 @@ export class AdminLogin {
 
   onSubmit(event: Event): void {
     event.preventDefault();
-    this.router.navigate(['/admin/dashboard']);
+    this.router.navigate(['/admin/home']);
   }
 }

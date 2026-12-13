@@ -1,0 +1,154 @@
+<div dir="rtl" class="bg-surface text-on-surface font-body min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Admin Sidebar (Desktop) -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 bg-navy-deep text-white min-h-screen p-5 justify-between">
+    <div class="flex flex-col gap-8">
+      <div class="flex items-center gap-3 pb-4 border-b border-white/15">
+        <ng-container *ngIf="logoUrl; else defaultBrandLogoDesktop">
+          <img [src]="logoUrl" alt="شعار بخدمتك" class="w-14 h-14 rounded-xl object-contain bg-surface-container-lowest p-0.5 shrink-0">
+        </ng-container>
+        <ng-template #defaultBrandLogoDesktop>
+          <div class="w-14 h-14 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 16C12 13.7909 13.7909 12 16 12H32C34.2091 12 36 13.7909 36 16V26C36 32.6274 30.6274 38 24 38C17.3726 38 12 32.6274 12 26V16Z" stroke="currentColor" stroke-width="3" />
+              <path d="M19 23L23 27L30 20" stroke="#E8590C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </ng-template>
+        <div>
+          <span class="font-headline text-[18px] font-bold leading-[26px] text-white block">بخدمتك</span>
+          <span class="font-label text-[12px] font-semibold leading-[16px] text-slate-300">لوحة تحكم الإدارة</span>
+        </div>
+      </div>
+
+      <nav aria-label="قائمة الإدارة" class="flex flex-col gap-1.5">
+        <a
+          routerLink="/admin/home"
+          routerLinkActive="bg-[#E8590C] text-white shadow-sm"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center gap-3 rounded px-3.5 py-2.5 text-slate-200 hover:bg-white/10 hover:text-white font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span>الرئيسية</span>
+        </a>
+
+        <a
+          routerLink="/admin/crafts"
+          routerLinkActive="bg-[#E8590C] text-white shadow-sm"
+          class="flex items-center gap-3 rounded px-3.5 py-2.5 text-slate-200 hover:bg-white/10 hover:text-white font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">construction</span>
+          <span>إدارة الخدمات</span>
+        </a>
+
+        <a
+          routerLink="/admin/regions"
+          routerLinkActive="bg-[#E8590C] text-white shadow-sm"
+          class="flex items-center gap-3 rounded px-3.5 py-2.5 text-slate-200 hover:bg-white/10 hover:text-white font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_city</span>
+          <span>إدارة المناطق</span>
+        </a>
+
+        <a
+          routerLink="/admin/providers"
+          routerLinkActive="bg-[#E8590C] text-white shadow-sm"
+          class="flex items-center gap-3 rounded px-3.5 py-2.5 text-slate-200 hover:bg-white/10 hover:text-white font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+          <span>إدارة مقدمي الخدمات</span>
+        </a>
+
+        <a
+          routerLink="/admin/payments"
+          routerLinkActive="bg-[#E8590C] text-white shadow-sm"
+          class="flex items-center gap-3 rounded px-3.5 py-2.5 text-slate-200 hover:bg-white/10 hover:text-white font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span>إشعارات الدفع</span>
+        </a>
+
+        <a
+          routerLink="/admin/payment-settings"
+          routerLinkActive="bg-[#E8590C] text-white shadow-sm"
+          class="flex items-center gap-3 rounded px-3.5 py-2.5 text-slate-200 hover:bg-white/10 hover:text-white font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+          <span>إدارة المدفوعات</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-white/15 flex flex-col gap-2">
+      <a routerLink="/" class="flex items-center gap-2.5 rounded px-3 py-2 text-slate-300 hover:text-white font-label text-[12px] font-semibold leading-[16px]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        <span>عرض واجهة الزبائن</span>
+      </a>
+      <a routerLink="/admin/login" class="flex items-center gap-2.5 rounded px-3 py-2 text-slate-300 hover:text-white font-label text-[12px] font-semibold leading-[16px]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>تسجيل الخروج</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Admin Top Nav -->
+  <header class="lg:hidden sticky top-0 z-30 bg-navy-deep text-white px-4 py-3 flex flex-col gap-3">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <ng-container *ngIf="logoUrl; else defaultBrandLogoMobile">
+          <img [src]="logoUrl" alt="شعار بخدمتك" class="w-11 h-11 rounded-lg object-contain bg-surface-container-lowest p-0.5 shrink-0">
+        </ng-container>
+        <ng-template #defaultBrandLogoMobile>
+          <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 16C12 13.7909 13.7909 12 16 12H32C34.2091 12 36 13.7909 36 16V26C36 32.6274 30.6274 38 24 38C17.3726 38 12 32.6274 12 26V16Z" stroke="currentColor" stroke-width="3" />
+              <path d="M19 23L23 27L30 20" stroke="#E8590C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </ng-template>
+        <span class="font-headline text-[16px] font-semibold leading-[24px] text-white">لوحة الإدارة — بخدمتك</span>
+      </div>
+      <a routerLink="/admin/login" class="text-slate-300 hover:text-white font-label text-[12px] font-semibold leading-[16px]">خروج</a>
+    </div>
+
+    <nav aria-label="قائمة الإدارة للجوال" class="flex items-center gap-2 overflow-x-auto pb-1">
+      <a
+        routerLink="/admin/home"
+        routerLinkActive="!bg-[#E8590C] !text-white"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="rounded-full bg-[#1C2F58] text-slate-200 hover:bg-[#344670] px-3.5 py-1.5 font-label text-[12px] font-semibold leading-[16px] shrink-0">
+        الرئيسية
+      </a>
+      <a
+        routerLink="/admin/crafts"
+        routerLinkActive="!bg-[#E8590C] !text-white"
+        class="rounded-full bg-[#1C2F58] text-slate-200 hover:bg-[#344670] px-3.5 py-1.5 font-label text-[12px] font-semibold leading-[16px] shrink-0">
+        الخدمات
+      </a>
+      <a
+        routerLink="/admin/regions"
+        routerLinkActive="!bg-[#E8590C] !text-white"
+        class="rounded-full bg-[#1C2F58] text-slate-200 hover:bg-[#344670] px-3.5 py-1.5 font-label text-[12px] font-semibold leading-[16px] shrink-0">
+        المناطق
+      </a>
+      <a
+        routerLink="/admin/providers"
+        routerLinkActive="!bg-[#E8590C] !text-white"
+        class="rounded-full bg-[#1C2F58] text-slate-200 hover:bg-[#344670] px-3.5 py-1.5 font-label text-[12px] font-semibold leading-[16px] shrink-0">
+        مقدمو الخدمات
+      </a>
+      <a
+        routerLink="/admin/payments"
+        routerLinkActive="!bg-[#E8590C] !text-white"
+        class="rounded-full bg-[#1C2F58] text-slate-200 hover:bg-[#344670] px-3.5 py-1.5 font-label text-[12px] font-semibold leading-[16px] shrink-0">
+        إشعارات الدفع
+      </a>
+      <a
+        routerLink="/admin/payment-settings"
+        routerLinkActive="!bg-[#E8590C] !text-white"
+        class="rounded-full bg-[#1C2F58] text-slate-200 hover:bg-[#344670] px-3.5 py-1.5 font-label text-[12px] font-semibold leading-[16px] shrink-0">
+        إدارة المدفوعات
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+    <router-outlet />
+  </main>
+
+</div>

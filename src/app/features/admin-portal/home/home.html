@@ -1,0 +1,174 @@
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <h1 class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep">الرئيسية — إحصاءات المنصة</h1>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-1">
+      نظرة شاملة على مقدمي الخدمات، الطلبات المجانية والمدفوعة، وحالة إشعارات شام كاش
+    </p>
+  </div>
+  <a
+    routerLink="/admin/payments"
+    class="inline-flex items-center justify-center gap-2 rounded bg-[#E8590C] text-white px-5 py-2.5 transition-colors duration-150 hover:bg-[#C2410C] self-start sm:self-auto shadow-sm">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+    <span class="font-label text-[14px] font-semibold leading-[20px]">مراجعة إشعارات الدفع ({{ pendingPaymentsCount() }})</span>
+  </a>
+</div>
+
+<!-- Top 5 KPI Stat Cards -->
+<section aria-label="المؤشرات الرئيسية" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+  <!-- KPI 1: Registered Craftsmen -->
+  <article class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">إجمالي مقدمي الخدمات</span>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#FFF3EC] text-[#E8590C] shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+      </span>
+    </div>
+    <div>
+      <span class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep tabular-nums block">148</span>
+      <span class="inline-flex items-center gap-1.5 font-label text-[12px] font-semibold leading-[16px] text-emerald-700 mt-1 tabular-nums">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        <span>112 متاح الآن للعمل</span>
+      </span>
+    </div>
+  </article>
+
+  <!-- KPI 2: Total Service Types -->
+  <article class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">إجمالي أنواع الخدمات</span>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-container text-primary shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+      </span>
+    </div>
+    <div>
+      <span class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep tabular-nums block">24</span>
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant mt-1 block tabular-nums">خدمة مفعّلة في المنصة</span>
+    </div>
+  </article>
+
+  <!-- KPI 3: Total Orders -->
+  <article class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">إجمالي الطلبات</span>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#FFF3EC] text-[#E8590C] shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+      </span>
+    </div>
+    <div>
+      <span class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep tabular-nums block">1,284</span>
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-[#C2410C] mt-1 block tabular-nums">+38 طلباً هذا الأسبوع</span>
+    </div>
+  </article>
+
+  <!-- KPI 4: Free Quota Orders -->
+  <article class="h-full rounded-lg border border-outline-variant bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">طلبات الرصيد المجاني (50)</span>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-container text-primary shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
+      </span>
+    </div>
+    <div>
+      <span class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep tabular-nums block">940</span>
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant mt-1 block tabular-nums">73% من إجمالي الطلبات</span>
+    </div>
+  </article>
+
+  <!-- KPI 5: Sham Cash Pending -->
+  <article class="h-full rounded-lg border border-[#E8590C]/40 bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">إشعارات شام كاش</span>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#FFF3EC] text-[#E8590C] shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+      </span>
+    </div>
+    <div>
+      <span class="font-headline text-[28px] font-bold leading-[38px] text-[#C2410C] tabular-nums block">{{ pendingPaymentsCount() }}</span>
+      <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant mt-1 block tabular-nums">بانتظار التأكيد • 344 مؤكد</span>
+    </div>
+  </article>
+</section>
+
+<!-- Middle Analytics Grid: Crafts Distribution + Top Regions -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+  <!-- Crafts Breakdown -->
+  <section class="lg:col-span-7 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">توزيع مقدمي الخدمات حسب الخدمات</h2>
+      <a routerLink="/admin/crafts" class="font-label text-[12px] font-semibold leading-[16px] text-[#E8590C] hover:text-[#C2410C]">إدارة الخدمات</a>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div *ngFor="let item of craftDistribution()" class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-[14px] leading-[22px]">
+          <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">{{ item.name }}</span>
+          <span class="font-mono text-[13px] font-medium leading-[20px] text-on-surface-variant tabular-nums">{{ item.count }} مقدم خدمة</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+          <div
+            class="h-full rounded-full"
+            [ngClass]="item.accent ? 'bg-[#E8590C]' : 'bg-primary'"
+            [style.width.%]="item.percentage">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Active Regions -->
+  <section class="lg:col-span-5 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">أكثر المناطق نشاطاً</h2>
+      <a routerLink="/admin/regions" class="font-label text-[12px] font-semibold leading-[16px] text-[#E8590C] hover:text-[#C2410C]">إدارة المناطق</a>
+    </div>
+
+    <ul class="divide-y divide-outline-variant">
+      <li *ngFor="let region of topRegions()" class="py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-[#E8590C]" aria-hidden="true">location_on</span>
+          <span class="font-body text-[14px] leading-[22px] text-navy-deep font-semibold">{{ region.name }}</span>
+        </div>
+        <span class="rounded-full bg-[#FFF3EC] text-[#A63B00] px-3 py-0.5 font-mono text-[13px] font-medium leading-[20px] tabular-nums">{{ region.ordersCount }} طلباً</span>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<!-- Recent Platform Activity Table -->
+<section class="rounded-lg border border-outline-variant bg-surface-container-lowest shadow-sm overflow-hidden">
+  <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+    <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">أحدث النشاطات وإشعارات الدفع</h2>
+    <a routerLink="/admin/providers" class="font-label text-[12px] font-semibold leading-[16px] text-primary hover:text-navy-brand">عرض الكل</a>
+  </div>
+  <div class="w-full overflow-x-auto">
+    <table class="w-full text-right border-collapse min-w-[640px]">
+      <thead class="bg-surface-container-low border-b border-outline-variant">
+        <tr>
+          <th scope="col" class="px-6 py-3 font-label text-[12px] font-semibold leading-[16px] text-navy-deep">الحدث / الطلب</th>
+          <th scope="col" class="px-6 py-3 font-label text-[12px] font-semibold leading-[16px] text-navy-deep">مقدم الخدمة</th>
+          <th scope="col" class="px-6 py-3 font-label text-[12px] font-semibold leading-[16px] text-navy-deep">النوع</th>
+          <th scope="col" class="px-6 py-3 font-label text-[12px] font-semibold leading-[16px] text-navy-deep">الحالة</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant">
+        <tr *ngFor="let activity of recentActivities()" class="hover:bg-surface">
+          <td class="px-6 py-3.5 font-mono text-[13px] font-medium leading-[20px] text-navy-deep tabular-nums">
+            {{ activity.orderCode }} — {{ activity.title }}
+          </td>
+          <td class="px-6 py-3.5 font-body text-[14px] leading-[22px] text-on-surface">{{ activity.providerName }}</td>
+          <td class="px-6 py-3.5 font-body text-[14px] leading-[22px] text-on-surface-variant">{{ activity.typeLabel }}</td>
+          <td class="px-6 py-3.5">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-label text-[12px] font-semibold leading-[16px]"
+              [ngClass]="activity.statusVariant === 'warning'
+                ? 'bg-warning-container text-on-warning-container'
+                : 'bg-success-container text-on-success-container'">
+              {{ activity.statusLabel }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
