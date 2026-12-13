@@ -1,0 +1,206 @@
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <h1 class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep">إشعارات الدفع (شام كاش)</h1>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-1">
+      مراجعة إشعارات التحويل المرفوعة من مقدمي الخدمات واعتمادها لفتح تفاصيل الطلبات
+    </p>
+  </div>
+  <a
+    routerLink="/admin/payment-settings"
+    class="inline-flex items-center justify-center gap-2 rounded border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-label text-[14px] font-semibold leading-[20px] text-navy-deep hover:bg-surface-container-low transition-colors duration-150 self-start sm:self-auto">
+    <span class="material-symbols-outlined text-[20px] text-[#E8590C]" aria-hidden="true">qr_code_2</span>
+    <span>إعدادات حساب شام كاش</span>
+  </a>
+</div>
+
+<!-- Filter Chips -->
+<div role="tablist" aria-label="تصفية إشعارات الدفع" class="flex flex-wrap items-center gap-2 border-b border-outline-variant pb-3">
+  <button
+    type="button"
+    (click)="setFilter('all')"
+    class="inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150"
+    [ngClass]="activeFilter() === 'all'
+      ? 'bg-[#E8590C] text-white'
+      : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-navy-deep'">
+    <span>جميع الإشعارات</span>
+    <span
+      class="rounded-full px-2 py-0.5 font-label text-[12px] font-semibold leading-[16px] tabular-nums"
+      [ngClass]="activeFilter() === 'all'
+        ? 'bg-white text-[#E8590C]'
+        : 'bg-surface-container text-navy-deep'">
+      {{ allCount() }}
+    </span>
+  </button>
+
+  <button
+    type="button"
+    (click)="setFilter('pending')"
+    class="inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150"
+    [ngClass]="activeFilter() === 'pending'
+      ? 'bg-[#E8590C] text-white'
+      : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-navy-deep'">
+    <span>بانتظار التأكيد</span>
+    <span
+      class="rounded-full px-2 py-0.5 font-label text-[12px] font-semibold leading-[16px] tabular-nums"
+      [ngClass]="activeFilter() === 'pending'
+        ? 'bg-white text-[#E8590C]'
+        : 'bg-warning-container text-on-warning-container'">
+      {{ pendingCount() }}
+    </span>
+  </button>
+
+  <button
+    type="button"
+    (click)="setFilter('confirmed')"
+    class="inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-[14px] font-semibold leading-[20px] transition-colors duration-150"
+    [ngClass]="activeFilter() === 'confirmed'
+      ? 'bg-[#E8590C] text-white'
+      : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-navy-deep'">
+    <span>مؤكدة ومفتوحة</span>
+    <span
+      class="rounded-full px-2 py-0.5 font-label text-[12px] font-semibold leading-[16px] tabular-nums"
+      [ngClass]="activeFilter() === 'confirmed'
+        ? 'bg-white text-[#E8590C]'
+        : 'bg-success-container text-on-success-container'">
+      {{ confirmedCount() }}
+    </span>
+  </button>
+</div>
+
+<!-- Receipts Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <article
+    *ngFor="let receipt of filteredReceipts()"
+    class="rounded-lg bg-surface-container-lowest p-5 shadow-sm flex flex-col gap-4"
+    [ngClass]="receipt.status === 'pending'
+      ? 'border border-warning-accent'
+      : 'border border-outline-variant'">
+
+    <header class="flex items-start justify-between gap-3">
+      <div>
+        <span class="font-mono text-[13px] font-medium leading-[20px] text-on-surface-variant tabular-nums">
+          {{ receipt.orderCode }} • {{ receipt.txnCode }}
+        </span>
+        <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep mt-0.5">
+          {{ receipt.providerName }}
+        </h2>
+      </div>
+
+      <span
+        class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-[12px] font-semibold leading-[16px] shrink-0"
+        [ngClass]="{
+          'bg-warning-container text-on-warning-container': receipt.status === 'pending',
+          'bg-success-container text-on-success-container': receipt.status === 'confirmed',
+          'bg-error-container text-on-error-container': receipt.status === 'rejected'
+        }">
+        {{
+          receipt.status === 'pending'
+            ? 'بانتظار التأكيد'
+            : receipt.status === 'confirmed'
+              ? 'مؤكد ومفتوح'
+              : 'مرفوض'
+        }}
+      </span>
+    </header>
+
+    <div class="flex items-start gap-4">
+      <button
+        type="button"
+        (click)="openPreview(receipt.receiptImageUrl)"
+        title="تكبير صورة الإشعار"
+        class="group relative w-28 h-36 rounded-md overflow-hidden border border-outline-variant shrink-0 focus:outline-none">
+        <img
+          [src]="receipt.receiptImageUrl"
+          [alt]="'صورة إشعار ' + receipt.orderCode"
+          class="w-full h-full object-cover transition-transform duration-150 group-hover:scale-105">
+      </button>
+
+      <div class="flex flex-col gap-2 text-[14px] leading-[22px]">
+        <div>
+          <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant block">المبلغ المحول</span>
+          <span class="font-title text-[16px] font-semibold leading-[24px] text-navy-deep tabular-nums">{{ receipt.amount }}</span>
+        </div>
+        <div>
+          <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant block">الخدمة المطلوبة</span>
+          <span class="font-body text-[14px] leading-[22px] text-on-surface">{{ receipt.serviceName }}</span>
+        </div>
+        <div>
+          <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant block">
+            {{ receipt.status === 'confirmed' ? 'تاريخ التأكيد' : 'تاريخ الرفع' }}
+          </span>
+          <span
+            class="font-mono text-[13px] font-medium leading-[20px] tabular-nums"
+            [ngClass]="receipt.status === 'confirmed' ? 'text-success' : 'text-on-surface-variant'">
+            {{ receipt.status === 'confirmed' ? (receipt.confirmedLabel || 'تم الفتح بنجاح') : receipt.uploadedAt }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <footer dir="rtl" class="pt-3 border-t border-outline-variant flex flex-row items-center justify-between gap-3">
+      <ng-container *ngIf="receipt.status === 'pending'; else nonPendingFooter">
+        <button
+          type="button"
+          (click)="confirmReceipt(receipt.id)"
+          class="flex-1 inline-flex items-center justify-center gap-1.5 rounded bg-success text-on-success px-4 py-2.5 font-label text-[14px] font-semibold leading-[20px] hover:bg-on-success-container transition-colors duration-150">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
+          <span>اعتماد الدفع وفتح التفاصيل</span>
+        </button>
+        <button
+          type="button"
+          (click)="rejectReceipt(receipt.id)"
+          class="rounded border border-error-container bg-error-container px-4 py-2.5 font-label text-[14px] font-semibold leading-[20px] text-on-error-container hover:bg-error hover:text-on-error transition-colors duration-150">
+          رفض
+        </button>
+      </ng-container>
+
+      <ng-template #nonPendingFooter>
+        <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">
+          {{
+            receipt.status === 'confirmed'
+              ? 'تم فتح بيانات الزبون للمقدم خدمة'
+              : 'تم رفض إشعار التحويل'
+          }}
+        </span>
+        <span
+          class="material-symbols-outlined text-[20px]"
+          [ngClass]="receipt.status === 'confirmed' ? 'text-success' : 'text-error'"
+          aria-hidden="true">
+          {{ receipt.status === 'confirmed' ? 'verified' : 'cancel' }}
+        </span>
+      </ng-template>
+    </footer>
+  </article>
+
+  <div
+    *ngIf="filteredReceipts().length === 0"
+    class="md:col-span-2 rounded-lg border border-outline-variant bg-surface-container-lowest p-8 text-center font-body text-[14px] text-on-surface-variant">
+    لا توجد إشعارات دفع ضمن هذا التبويب حالياً.
+  </div>
+</section>
+
+<!-- Receipt Image Preview Modal -->
+<div
+  *ngIf="previewImageUrl()"
+  (click)="closePreview()"
+  class="fixed inset-0 z-50 bg-navy-deep/70 flex items-center justify-center p-4">
+  <div
+    (click)="$event.stopPropagation()"
+    class="w-full max-w-md rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-xl flex flex-col gap-3">
+    <div class="flex items-center justify-between pb-2 border-b border-outline-variant">
+      <span class="font-title text-[16px] font-semibold text-navy-deep">معاينة إشعار التحويل</span>
+      <button
+        type="button"
+        (click)="closePreview()"
+        aria-label="إغلاق المعاينة"
+        class="w-8 h-8 inline-flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+    <img
+      [src]="previewImageUrl()!"
+      alt="معاينة إشعار شام كاش"
+      class="w-full max-h-[70vh] object-contain rounded-lg border border-outline-variant bg-surface">
+  </div>
+</div>
