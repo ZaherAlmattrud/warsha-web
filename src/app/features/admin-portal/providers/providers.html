@@ -1,0 +1,156 @@
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <h1 class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep">إدارة مقدمي الخدمات</h1>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-1">
+      مراجعة حسابات مقدمي الخدمات واعتماد الطلبات أو إيقاف الحسابات حسب الخدمة والمنطقة
+    </p>
+  </div>
+</div>
+
+<!-- Filter & Search Bar -->
+<div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <label class="flex flex-col gap-1.5">
+    <span class="font-label text-[12px] font-semibold leading-[16px] text-navy-deep">بحث بالاسم أو الهاتف أو المنطقة</span>
+    <input
+      type="text"
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+      placeholder="مثال: أحمد العلي أو المزة"
+      class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2 text-[14px] leading-[22px] text-on-surface focus:border-brand-blue focus:ring-0">
+  </label>
+
+  <label class="flex flex-col gap-1.5">
+    <span class="font-label text-[12px] font-semibold leading-[16px] text-navy-deep">تصفية حسب الخدمة</span>
+    <select
+      [ngModel]="selectedServiceFilter()"
+      (ngModelChange)="selectedServiceFilter.set($event)"
+      class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2 text-[14px] leading-[22px] text-on-surface focus:border-brand-blue focus:ring-0">
+      <option value="all">جميع الخدمات</option>
+      <option *ngFor="let srv of availableServices()" [value]="srv">{{ srv }}</option>
+    </select>
+  </label>
+
+  <label class="flex flex-col gap-1.5">
+    <span class="font-label text-[12px] font-semibold leading-[16px] text-navy-deep">حالة الحساب</span>
+    <select
+      [ngModel]="selectedStatusFilter()"
+      (ngModelChange)="selectedStatusFilter.set($event)"
+      class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2 text-[14px] leading-[22px] text-on-surface focus:border-brand-blue focus:ring-0">
+      <option value="all">جميع الحالات</option>
+      <option value="active">مفعّل</option>
+      <option value="pending">بانتظار المراجعة</option>
+      <option value="suspended">موقوف</option>
+    </select>
+  </label>
+</div>
+
+<!-- Providers Table -->
+<div class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-lowest shadow-sm">
+  <table class="w-full text-right border-collapse min-w-[780px]">
+    <thead class="bg-surface-container-low border-b border-outline-variant">
+      <tr>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">مقدم الخدمة</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">الخدمة</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">المنطقة</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">الطلبات المنجزة</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">التقييم</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">الحالة</th>
+        <th scope="col" class="px-5 py-3.5 text-navy-deep font-label text-[14px] font-semibold leading-[20px]">الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-outline-variant">
+      <tr *ngFor="let provider of filteredProviders()" class="hover:bg-surface">
+        <td class="px-5 py-4">
+          <div class="font-body text-[14px] leading-[22px] text-navy-deep font-semibold">{{ provider.name }}</div>
+          <div class="font-mono text-[12px] leading-[16px] text-on-surface-variant" dir="ltr">{{ provider.phone }}</div>
+        </td>
+        <td class="px-5 py-4 font-body text-[14px] leading-[22px] text-on-surface-variant">
+          {{ provider.serviceName }}
+        </td>
+        <td class="px-5 py-4 font-body text-[14px] leading-[22px] text-on-surface-variant">
+          {{ provider.governorate }} — {{ provider.district }}
+        </td>
+        <td class="px-5 py-4 font-mono text-[13px] font-medium leading-[20px] text-on-surface-variant tabular-nums">
+          {{ provider.completedJobs }}
+        </td>
+        <td class="px-5 py-4 font-mono text-[13px] font-medium leading-[20px] text-navy-deep tabular-nums">
+          {{ provider.rating }} / 5
+        </td>
+        <td class="px-5 py-4">
+          <span
+            class="inline-flex items-center rounded-full px-3 py-1 font-label text-[12px] font-semibold leading-[16px]"
+            [ngClass]="{
+              'bg-success-container text-on-success-container': provider.status === 'active',
+              'bg-primary-container text-on-primary-container': provider.status === 'pending',
+              'bg-warning-container text-on-warning-container': provider.status === 'suspended'
+            }">
+            {{ getStatusLabel(provider.status) }}
+          </span>
+        </td>
+        <td class="px-5 py-4">
+          <div class="flex items-center gap-2">
+            <button
+              *ngIf="provider.status === 'pending'"
+              type="button"
+              (click)="approveProvider(provider.id)"
+              class="rounded bg-primary text-on-primary px-3 py-1.5 font-label text-[12px] font-semibold leading-[16px] hover:bg-navy-brand transition-colors duration-150">
+              اعتماد
+            </button>
+            <button
+              type="button"
+              (click)="toggleSuspendProvider(provider.id)"
+              class="rounded border border-outline-variant px-3 py-1.5 font-label text-[12px] font-semibold leading-[16px] text-on-surface hover:bg-surface-container-low">
+              {{ provider.status === 'suspended' ? 'تفعيل' : 'إيقاف' }}
+            </button>
+            <button
+              type="button"
+              (click)="openDeleteModal(provider)"
+              class="rounded border border-error-container bg-error-container px-3 py-1.5 font-label text-[12px] font-semibold leading-[16px] text-on-error-container hover:bg-error hover:text-on-error transition-colors duration-150">
+              حذف
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="filteredProviders().length === 0">
+        <td colspan="7" class="px-5 py-8 text-center font-body text-[14px] text-on-surface-variant">
+          لا توجد نتائج مطابقة لمعايير البحث أو التصفية الحالية.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div
+  *ngIf="providerToDelete()"
+  (click)="closeDeleteModal()"
+  class="fixed inset-0 z-50 bg-navy-deep/50 flex items-center justify-center p-4">
+  <div
+    (click)="$event.stopPropagation()"
+    class="w-full max-w-md rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-lg flex flex-col gap-4">
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-full bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]">warning</span>
+      </span>
+      <h3 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">تأكيد حذف مقدم الخدمة</h3>
+    </div>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant">
+      هل أنت متأكد من حذف حساب مقدم الخدمة "{{ providerToDelete()?.name }}"؟
+    </p>
+    <div class="flex items-center justify-start gap-3 pt-2">
+      <button
+        type="button"
+        (click)="confirmDelete()"
+        class="rounded bg-error text-on-error px-4 py-2 font-label text-[14px] font-semibold leading-[20px] hover:bg-on-error-container">
+        تأكيد الحذف
+      </button>
+      <button
+        type="button"
+        (click)="closeDeleteModal()"
+        class="rounded border border-outline-variant px-4 py-2 font-label text-[14px] font-semibold leading-[20px] text-on-surface hover:bg-surface-container-low">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
