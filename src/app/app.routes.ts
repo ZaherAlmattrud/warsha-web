@@ -44,6 +44,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin-portal/payments/payments').then((m) => m.AdminPayments),
       },
+      {
+        path: 'payment-settings',
+        loadComponent: () =>
+          import('./features/admin-portal/payment-settings/payment-settings').then(
+            (m) => m.AdminPaymentSettings
+          ),
+      },
     ],
   },
   {

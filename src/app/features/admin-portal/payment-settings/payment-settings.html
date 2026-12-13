@@ -1,0 +1,151 @@
+<p>payment-settings works!</p><!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <h1 class="font-headline text-[28px] font-bold leading-[38px] text-navy-deep">إدارة المدفوعات — إعدادات شام كاش</h1>
+    <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-1">
+      تحديد باركود شام كاش، رقم الحساب المستلم، وقيمة رسوم فتح الطلب بعد انتهاء الـ 50 طلباً المجانية
+    </p>
+  </div>
+  <a
+    routerLink="/admin/payments"
+    class="inline-flex items-center gap-2 rounded border border-outline-variant bg-surface-container-lowest px-4 py-2 font-label text-[14px] font-semibold leading-[20px] text-navy-deep hover:bg-surface-container-low self-start sm:self-auto">
+    <span class="material-symbols-outlined text-[18px] text-[#E8590C]" aria-hidden="true">receipt_long</span>
+    <span>مراجعة الإشعارات المرفوعة</span>
+  </a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Form Card (7 cols) -->
+  <section class="lg:col-span-7 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">إعدادات حساب الاستلام والرسوم</h2>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-[12px] font-semibold leading-[16px]">
+        مفعّل
+      </span>
+    </div>
+
+    <div
+      *ngIf="savedBannerVisible()"
+      class="rounded-md border border-success-accent bg-success-container text-on-success-container p-3.5 flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+      <span class="font-body text-[14px] leading-[22px]">
+        تم حفظ إعدادات شام كاش والمبلغ بنجاح وتحديثها في لوحة مقدمي الخدمات.
+      </span>
+    </div>
+
+    <form (ngSubmit)="saveSettings($event)" class="flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">رقم حساب شام كاش المستلم</span>
+        <input
+          type="text"
+          [ngModel]="accountNumber()"
+          (ngModelChange)="accountNumber.set($event); savedBannerVisible.set(false)"
+          name="accountNumber"
+          required
+          class="w-full rounded border border-outline-variant bg-surface px-4 py-2.5 font-mono text-[13px] font-medium leading-[20px] text-on-surface focus:border-brand-blue focus:ring-0">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">اسم الجهة / صاحب الحساب</span>
+        <input
+          type="text"
+          [ngModel]="accountOwner()"
+          (ngModelChange)="accountOwner.set($event); savedBannerVisible.set(false)"
+          name="accountOwner"
+          required
+          class="w-full rounded border border-outline-variant bg-surface px-4 py-2.5 text-[14px] leading-[22px] text-on-surface focus:border-brand-blue focus:ring-0">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">مبلغ فتح الطلب (ل.س)</span>
+          <input
+            type="number"
+            [ngModel]="unlockAmount()"
+            (ngModelChange)="unlockAmount.set(+$event); savedBannerVisible.set(false)"
+            name="unlockAmount"
+            min="0"
+            step="500"
+            required
+            class="w-full rounded border border-outline-variant bg-surface px-4 py-2.5 font-mono text-[13px] font-medium leading-[20px] text-on-surface tabular-nums focus:border-brand-blue focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">الرصيد المجاني للمقدم خدمة الجديد</span>
+          <input
+            type="number"
+            [ngModel]="freeQuota()"
+            (ngModelChange)="freeQuota.set(+$event); savedBannerVisible.set(false)"
+            name="freeQuota"
+            min="0"
+            class="w-full rounded border border-outline-variant bg-surface px-4 py-2.5 font-mono text-[13px] font-medium leading-[20px] text-on-surface tabular-nums focus:border-brand-blue focus:ring-0">
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">صورة باركود شام كاش (QR)</span>
+        <label class="rounded-md border border-dashed border-brand-blue bg-primary-container p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface transition-colors duration-150">
+          <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">تحديث صورة باركود شام كاش</span>
+          <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant">PNG أو JPG واضحة (الصورة الحالية مفعّلة)</span>
+          <input type="file" accept="image/*" (change)="onQrFileSelected($event)" class="sr-only">
+        </label>
+      </div>
+
+      <label class="flex items-center justify-between gap-3 rounded-md border border-outline-variant bg-surface p-3.5 cursor-pointer">
+        <span class="font-label text-[14px] font-semibold leading-[20px] text-navy-deep">
+          تفعيل قفل الطلبات بعد انتهاء الـ {{ freeQuota() }} طلباً المجانية
+        </span>
+        <input
+          type="checkbox"
+          [ngModel]="lockAfterFreeQuota()"
+          (ngModelChange)="lockAfterFreeQuota.set($event); savedBannerVisible.set(false)"
+          name="lockAfterFreeQuota"
+          class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-brand-blue">
+      </label>
+
+      <button
+        type="submit"
+        class="w-full inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary px-5 py-3 transition-colors duration-150 hover:bg-navy-brand font-label text-[14px] font-semibold leading-[20px]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+        <span>حفظ إعدادات الدفع</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Live Craftsman Preview Card (5 cols) -->
+  <aside class="lg:col-span-5 rounded-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <h2 class="font-title text-[18px] font-bold leading-[26px] text-navy-deep">معاينة بطاقة الدفع للمقدم خدمة</h2>
+        <p class="font-body text-[14px] leading-[22px] text-on-surface-variant mt-0.5">هكذا تظهر بيانات التحويل في لوحة مقدم الخدمة</p>
+      </div>
+      <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 tabular-nums font-label text-[12px] font-semibold leading-[16px]">
+        {{ formattedAmount() }}
+      </span>
+    </div>
+
+    <div class="rounded-lg border border-outline-variant bg-surface p-5 flex flex-col items-center text-center gap-3">
+      <img
+        [src]="qrCodeUrl()"
+        alt="باركود حساب شام كاش لمنصة بخدمتك"
+        class="w-48 h-48 rounded-md object-contain bg-surface-container-lowest border border-outline-variant p-2">
+      <div>
+        <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant block">رقم حساب شام كاش</span>
+        <span class="font-mono text-[13px] font-medium leading-[20px] text-navy-deep tabular-nums select-all">
+          {{ accountNumber() || '—' }}
+        </span>
+        <span class="font-label text-[12px] font-semibold leading-[16px] text-on-surface-variant block mt-0.5">
+          {{ accountOwner() || '—' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="rounded-md bg-primary-container text-on-primary-container p-3.5 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+      <p class="font-body text-[14px] leading-[22px]">
+        أي تعديل على رقم الحساب أو المبلغ هنا ينعكس تلقائياً في شاشة الدفع لدى جميع مقدمي الخدمات.
+      </p>
+    </div>
+  </aside>
+</div>
